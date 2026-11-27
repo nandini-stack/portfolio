@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nandini Gautam – Backend Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ECEFF3; --surface:#F7F8FA; --ink:#16212C; --muted:#52606E; --line:#C9D1DA;
+  --signal:#F2B705; --signal-ink:#16212C; --link:#2740D8;
+  --display:'Bricolage Grotesque',Georgia,'Times New Roman',serif;
+  --body:'Instrument Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10171F; --surface:#18222D; --ink:#E8EDF2; --muted:#9AA9B8; --line:#2C3A48;
+    --signal:#F2B705; --signal-ink:#10171F; --link:#8FA2FF; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10171F; --surface:#18222D; --ink:#E8EDF2; --muted:#9AA9B8; --line:#2C3A48;
+  --signal:#F2B705; --signal-ink:#10171F; --link:#8FA2FF; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--body)}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+.wrap{max-width:60rem;margin:0 auto;padding:0 1.25rem}
+header{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0}
+header nav{display:flex;gap:1.25rem;align-items:center;font-weight:500}
+header nav a{color:var(--ink);text-decoration:none}
+header nav a:hover{text-decoration:underline;text-decoration-color:var(--signal);text-decoration-thickness:3px;text-underline-offset:5px}
+#theme{background:none;border:1.5px solid var(--line);color:var(--ink);border-radius:2rem;padding:.35rem .8rem;font:inherit;font-size:.9rem;cursor:pointer}
+h1{font:800 clamp(3rem,10vw,6.5rem)/.95 var(--display);letter-spacing:-.03em;margin:3rem 0 1.25rem}
+h2{font:700 clamp(1.75rem,4vw,2.5rem)/1.1 var(--display);letter-spacing:-.02em;margin:0 0 1.5rem}
+.lede{font-size:clamp(1.15rem,2.4vw,1.5rem);line-height:1.45;max-width:36rem;margin:0 0 2.5rem}
+section{padding:4.5rem 0}
+/* pipeline */
+.pipe{background:var(--surface);border:1.5px solid var(--line);border-radius:.75rem;padding:1.25rem}
+.pipe-hint{margin:0 0 1rem;color:var(--muted);font-size:.95rem}
+.track{display:flex;align-items:center;gap:0;overflow-x:auto;padding:.5rem .25rem 1rem}
+.node{flex:0 0 auto;background:var(--bg);color:var(--ink);border:1.5px solid var(--ink);border-radius:.4rem;padding:.6rem .9rem;font:600 .95rem var(--body);cursor:pointer;transition:background .2s,transform .2s}
+.node:hover{transform:translateY(-2px)}
+.node.lit,.node[aria-selected="true"]{background:var(--signal);color:var(--signal-ink);border-color:var(--signal)}
+.wire{flex:1 0 1.5rem;min-width:1.5rem;height:0;border-top:2px dashed var(--muted)}
+.detail{border-top:1.5px solid var(--line);margin-top:.25rem;padding-top:1rem;min-height:7.5rem}
+.detail h3{font:700 1.2rem var(--display);margin:0 0 .35rem}
+.detail p{margin:0;max-width:44rem}
+/* work */
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.75rem}
+.tab{background:none;border:1.5px solid var(--line);color:var(--ink);border-radius:.4rem;padding:.55rem 1rem;font:600 1rem var(--body);cursor:pointer;text-align:left}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.role h3{font:700 1.5rem/1.2 var(--display);margin:0}
+.role .meta{color:var(--muted);margin:.25rem 0 1.25rem}
+.role ul{padding-left:1.2rem;margin:0;max-width:46rem}
+.role li{margin-bottom:.8rem;padding-left:.2rem}
+.role li::marker{color:var(--signal)}
+.role[hidden]{display:none}
+/* skills */
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
+.chip{background:none;border:1.5px solid var(--line);color:var(--ink);border-radius:2rem;padding:.35rem .9rem;font:500 .95rem var(--body);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--signal);color:var(--signal-ink);border-color:var(--signal)}
+.skills{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;padding:0;margin:0}
+.skills li{background:var(--surface);border:1.5px solid var(--line);border-radius:.4rem;padding:.4rem .8rem;transition:opacity .25s}
+.skills li.off{opacity:.2}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+@media (max-width:42rem){.two{grid-template-columns:1fr;gap:2rem}}
+.contact a.big{font:700 clamp(1.4rem,4.5vw,2.6rem)/1.2 var(--display);overflow-wrap:anywhere;color:var(--ink);text-decoration-color:var(--signal);text-decoration-thickness:4px;text-underline-offset:6px}
+footer{padding:2rem 0 3rem;color:var(--muted);font-size:.9rem;border-top:1.5px solid var(--line)}
+body{font-size:1.15rem;line-height:1.65}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;opacity:.5;-webkit-mask-image:linear-gradient(#000,transparent 75%);mask-image:linear-gradient(#000,transparent 75%)}
+header nav{font-size:1.05rem}
+h1{font-size:clamp(3.6rem,14vw,9.5rem);margin:2.5rem 0 1.5rem;line-height:.92}
+h1 mark{background:linear-gradient(transparent 58%,var(--signal) 58% 90%,transparent 90%);color:inherit;padding:0 .08em}
+h2{font-size:clamp(2.2rem,5.5vw,3.5rem);margin-bottom:2rem}
+.lede{font-size:clamp(1.3rem,3vw,1.85rem);max-width:40rem;line-height:1.4}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#2C3A48;border:1.5px solid #16212C;border-radius:.75rem;overflow:hidden;margin:0 0 2rem}
+.stats div{background:#16212C;color:#E8EDF2;padding:1.25rem 1.1rem}
+.stats b{display:block;font:800 clamp(2.2rem,5vw,3.4rem)/1 var(--display);color:#F2B705;letter-spacing:-.02em}
+.stats span{display:block;margin-top:.4rem;font-size:.95rem;line-height:1.35}
+@media (max-width:42rem){.stats{grid-template-columns:1fr 1fr}}
+.pipe{border-color:var(--ink);box-shadow:6px 6px 0 var(--ink);padding:1.5rem}
+.node{font-size:1.05rem;padding:.75rem 1.1rem;box-shadow:3px 3px 0 var(--ink)}
+.node:hover{transform:translate(-1px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.detail h3{font-size:1.5rem}
+.hazard{height:14px;border-radius:3px;background:repeating-linear-gradient(-45deg,var(--signal) 0 14px,var(--ink) 14px 28px);margin-top:1rem}
+.tab{font-size:1.05rem;padding:.7rem 1.2rem}
+.tab:hover{border-color:var(--ink)}
+.role{background:var(--surface);border:1.5px solid var(--line);border-left:8px solid var(--signal);border-radius:.6rem;padding:1.75rem 1.75rem 1.1rem}
+.role h3{font-size:clamp(1.5rem,3vw,2rem)}
+.role li{font-size:1.1rem}
+.chip{font-size:1.02rem;padding:.45rem 1.05rem}
+.skills li{display:flex;align-items:center;gap:.55rem;font-size:1.08rem;padding:.5rem .95rem}
+.skills li::before{content:"";width:.65rem;height:.65rem;border-radius:50%;background:var(--c)}
+.skills li[data-g="Code"]{--c:#3B5BFF}.skills li[data-g="Data"]{--c:#12A594}.skills li[data-g="AI"]{--c:#E5484D}.skills li[data-g="Ops"]{--c:#F2B705}
+.two p{background:var(--surface);border:1.5px solid var(--line);border-radius:.6rem;padding:1.25rem 1.5rem;margin:0;font-size:1.15rem}
+.contact{background:var(--signal);color:#16212C;border-radius:1rem;padding:clamp(1.75rem,5vw,3.5rem);margin:2rem 0 4rem}
+.contact a,.contact a.big{color:#16212C}
+:root{--signal:#C9AE5D}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--signal:#B9A058}}
+:root[data-theme="dark"]{--signal:#B9A058}
+.wrap{max-width:68rem}
+body{font-size:1rem;line-height:1.6}
+header{padding:.9rem 0}
+header nav{font-size:.95rem}
+section{padding:2.75rem 0}
+h1{font-size:clamp(2.8rem,9vw,6rem);margin:1rem 0 1rem}
+h1 mark{background:linear-gradient(transparent 72%,color-mix(in srgb,var(--signal) 50%,transparent) 72% 92%,transparent 92%)}
+h2{font-size:clamp(1.6rem,3.6vw,2.2rem);margin-bottom:1.25rem}
+.lede{font-size:clamp(1.1rem,2.2vw,1.3rem);max-width:34rem;margin:0}
+main>section:first-child{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:2.5rem;align-items:center}
+main>section:first-child h1,main>section:first-child .lede{grid-column:1}
+main>section:first-child .stats{grid-column:2;grid-row:1 / span 2;grid-template-columns:1fr 1fr;margin:0}
+main>section:first-child .pipe{grid-column:1 / -1;margin-top:2rem}
+.stats div{padding:1rem}
+.stats b{font-size:clamp(1.8rem,4vw,2.4rem);color:#D9C07A}
+.stats span{font-size:.88rem}
+.pipe{box-shadow:4px 4px 0 var(--line);border-color:var(--line);padding:1.1rem}
+.pipe-hint{font-size:.9rem;margin-bottom:.5rem}
+.node{font-size:.95rem;padding:.55rem .9rem;box-shadow:none}
+.node:hover{transform:none;box-shadow:none;border-color:var(--signal)}
+.node.lit,.node[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.detail{min-height:5.5rem}
+.detail h3{font-size:1.15rem}
+.hazard{height:2px;background:var(--line);margin:0}
+#work{display:grid;grid-template-columns:14rem minmax(0,1fr);column-gap:2rem;align-items:start}
+#work h2{grid-column:1 / -1}
+#work .tabs{flex-direction:column;margin:0;gap:.4rem}
+.tab{font-size:.95rem;padding:.6rem 1rem}
+.role{border-left:4px solid var(--signal);padding:1.25rem 1.5rem .75rem}
+.role h3{font-size:clamp(1.2rem,2.5vw,1.45rem)}
+.role li{font-size:1rem;margin-bottom:.6rem}
+.role .meta{margin-bottom:.9rem;font-size:.95rem}
+@media (max-width:52rem){main>section:first-child{display:block}main>section:first-child .stats{margin:1.5rem 0 0}#work{display:block}#work .tabs{flex-direction:row;margin-bottom:1rem}}
+.chip{font-size:.92rem;padding:.35rem .9rem}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.skills li{font-size:.98rem;padding:.4rem .8rem}
+.skills li[data-g="Ops"]{--c:#B9A058}
+.two p{font-size:1rem;padding:1rem 1.25rem}
+.contact{background:var(--surface);color:var(--ink);border:1.5px solid var(--line);padding:clamp(1.5rem,4vw,2.5rem);margin:1rem 0 2.5rem}
+.contact a,.contact a.big{color:var(--ink)}
+.contact a.big{font-size:clamp(1.3rem,3.5vw,2rem)}
+footer{padding:1.25rem 0 2rem}
+.fields{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;padding:0;margin:0}
+.fields li{background:var(--ink);color:var(--bg);border-radius:2rem;padding:.4rem 1.1rem;font-weight:500}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  
+  <nav style="margin-left:auto">
+    <a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    <button id="theme" type="button" aria-label="Switch between light and dark theme">Dark mode</button>
+  </nav>
+</header>
+
+<main>
+<section style="padding-top:1rem">
+  <h1><mark>Nandini</mark><br><mark>Gautam</mark></h1>
+  <p class="lede">Backend engineer in India. I build the APIs, queues and data pipelines behind products, and integrate AI into them: LLMs, RAG, chatbots and speech-to-text, backed by 4+ years of Python in production.</p>
+  <div class="stats">
+    <div><b>4+</b><span>years building production backends</span></div>
+    <div><b>10+</b><span>projects shipped across industries</span></div>
+    <div><b>25%</b><span>better retrieval relevance in a RAG pipeline</span></div>
+    <div><b>100+</b><span>client practices supported by one onboarding pipeline</span></div>
+  </div>
+  <div class="pipe">
+    <p class="pipe-hint">One project, end to end: the backend of a healthcare platform I built. Click each stop to see what I did.</p>
+    <div class="track" role="tablist" aria-label="Request journey" id="track"></div>
+    <div class="detail" id="detail" aria-live="polite"></div>
+  </div>
+</section>
+
+<div class="hazard" aria-hidden="true"></div>
+<section id="work">
+  <h2>Work I’ve delivered</h2>
+  <div class="tabs" role="tablist" aria-label="Employers" id="tabs"></div>
+  <div id="roles"></div>
+</section>
+
+<section id="fields">
+  <h2>Fields I’ve worked in</h2>
+  <ul class="fields"><li>Healthcare</li><li>Industrial</li><li>Enterprise</li><li>Logistics</li><li>Dashboards</li><li>Chatbots</li><li>Slot games</li></ul>
+</section>
+
+<section id="skills">
+  <h2>What I work with</h2>
+  <div class="chips" id="chips"></div>
+  <ul class="skills" id="skill-list"></ul>
+</section>
+
+<section>
+  <h2>Education</h2>
+  <div class="two">
+    <p><strong>MBA, Data Science and Analytics</strong><br>Distance learning<br>2024 to 2026</p>
+    <p><strong>B.Tech</strong><br>GLA University, Mathura<br>Graduated 2022</p>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2>Work with me</h2>
+  <p>Open to backend projects of all sizes and industries: web services and APIs, data and automation, dashboards, integrations, and AI-powered features. If it runs behind the scenes, I can build it.</p>
+  <p><a class="big" href="mailto:gnandini3031@gmail.com">gnandini3031@gmail.com</a></p>
+  <p><a href="https://linkedin.com/in/nandinigautam/" id="li" target="_blank" rel="noopener">LinkedIn</a></p>
+</section>
+</main>
+<footer>© 2026 Nandini Gautam</footer>
+</div>
+
+<script>
+const stops=[
+ {n:"Dashboard",t:"A live dashboard for 100+ client practices",d:"Client practices work from a dashboard that updates in real time. The backend I built supports the onboarding pipeline for 100+ of them."},
+ {n:"Auth",t:"Secure access from the first request",d:"I built authentication and authorization into a FastAPI microservice, so every request is verified before it reaches the system."},
+ {n:"API",t:"API development in FastAPI",d:"The same FastAPI microservice serves the dashboard with real-time updates and integrates Azure Speech-to-Text for live transcription."},
+ {n:"Ingest",t:"Document ingestion with no manual work",d:"I architected a Celery ETL pipeline that converts uploaded PDF and DOC files to Markdown, chunks them intelligently and generates embeddings, so new documents reach the knowledge base automatically."},
+ {n:"Data",t:"A searchable knowledge base",d:"The embeddings feed a knowledge base of thousands of documents, ready for semantic search by the AI features."},
+ {n:"AI",t:"AI features that find the right source",d:"Context-aware chunking in the RAG pipeline improved document retrieval relevance by 25%. It powers a citation navigation feature built in Django, alongside automated AI-driven letter generation."}
+];
+const jobs=[
+ {k:"AI and data platform",role:"Backend engineer, AI and data platform",meta:"2025 to present",b:[
+  "Built a FastAPI microservice for authentication, authorization and real-time dashboard updates, with Azure Speech-to-Text for live transcription and automated AI-driven letter generation. It supports onboarding for 100+ client practices.",
+  "Building APIs for the dashboard of an industrial factory controller application.",
+  "Built a citation navigation feature on a Django app using an optimized RAG pipeline. Context-aware chunking improved document retrieval relevance by 25% over an internal knowledge base of thousands of documents.",
+  "Architected an automated Celery ETL pipeline that converts uploaded PDFs and DOC files to Markdown, chunks them intelligently and generates embeddings for the knowledge base.",
+  "Work with product managers and stakeholders to define requirements for AI features, and diagnose performance bottlenecks across distributed systems."]},
+ {k:"Enterprise logistics",role:"Backend developer, enterprise logistics",meta:"2023 to 2024",b:[
+  "Developed OData services on the SAP BTP Cloud Application Programming model for a logistics app covering consignment tracking and shipment management, integrated with SAP Fiori.",
+  "Built RESTful shipment APIs with Django REST Framework alongside SAP CAP services, with custom OData parsing for enterprise logistics data exchange.",
+  "Ran background jobs such as data syncing and notifications on Celery, and optimized database queries and caching to stay fast under high load.",
+  "Worked directly with business stakeholders to gather requirements and turn them into technical specifications."]},
+ {k:"Slot games",role:"Python backend developer, slot games",meta:"2021 to 2023",b:[
+  "Built and maintained features of a custom Django slot game framework, contributing to 4 RNG-based slot games.",
+  "Built payout engines that read Scala-based game math and payout tables, holding 96% RTP validated across 100 million simulated spins.",
+  "Found and fixed a critical RTP deviation under high concurrency, where wrong multipliers inflated payouts on small-bet, high-frequency spins. Payouts were restored across all bet tiers.",
+  "Designed engine logic for spin results, payout calculation and configurable RTP models to meet regulatory requirements.",
+  "Implemented Redis session management and game state persistence across concurrent user sessions."]},
+ {k:"AI model training",role:"AI trainer, RLHF and LLM red teaming",meta:"Model evaluation and safety",b:[
+  "Contributed to RLHF (reinforcement learning from human feedback) model training to improve the quality of model responses.",
+  "Red-teamed LLMs with negative-scenario user and system prompts designed to make the model hallucinate or fail, exposing weaknesses so they could be fixed.",
+  "Brought that understanding of how LLMs fail into designing more reliable chatbot and RAG systems."]}
+];
+const skills=[
+ ["Python","Code"],["Django","Code"],["Django REST Framework","Code"],["FastAPI","Code"],["Celery","Code"],["RESTful APIs","Code"],["GraphQL","Code"],
+ ["SQL","Data"],["PostgreSQL","Data"],["Redis","Data"],["Vector databases","Data"],["ETL pipelines","Data"],
+ ["LLMs","AI"],["RAG","AI"],["Speech-to-Text","AI"],["Chatbots","AI"],["RLHF","AI"],["LLM evaluation","AI"],["Red teaming","AI"],["Azure","Ops"],["AWS","Ops"],["Docker","Ops"],["Kubernetes","Ops"],["CI/CD","Ops"],["Prometheus","Ops"],["Agile","Ops"]
+];
+const $=id=>document.getElementById(id);
+// pipeline
+const track=$("track"),detail=$("detail");
+function showStop(i){
+  [...track.querySelectorAll(".node")].forEach((b,j)=>{b.setAttribute("aria-selected",j===i);b.classList.remove("lit")});
+  detail.innerHTML="<h3></h3><p></p>";
+  detail.firstChild.textContent=stops[i].t;detail.lastChild.textContent=stops[i].d;
+}
+stops.forEach((s,i)=>{
+  if(i){const w=document.createElement("span");w.className="wire";track.appendChild(w)}
+  const b=document.createElement("button");b.className="node";b.type="button";b.role="tab";b.textContent=s.n;
+  b.onclick=()=>showStop(i);track.appendChild(b);
+});
+showStop(0);
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
+  const nodes=[...track.querySelectorAll(".node")];let i=0;
+  nodes.forEach(n=>n.setAttribute("aria-selected","false"));
+  const run=setInterval(()=>{
+    nodes.forEach(n=>n.classList.remove("lit"));
+    if(i>=nodes.length){clearInterval(run);showStop(0);return}
+    nodes[i++].classList.add("lit");
+  },380);
+}
+// jobs
+const tabs=$("tabs"),roles=$("roles");
+jobs.forEach((j,i)=>{
+  const t=document.createElement("button");t.className="tab";t.type="button";t.role="tab";t.textContent=j.k;
+  t.setAttribute("aria-selected",i===0);
+  const r=document.createElement("article");r.className="role";r.hidden=i!==0;
+  const h=document.createElement("h3");h.textContent=j.role;
+  const m=document.createElement("p");m.className="meta";m.textContent=j.meta;
+  const u=document.createElement("ul");j.b.forEach(x=>{const l=document.createElement("li");l.textContent=x;u.appendChild(l)});
+  r.append(h,m,u);roles.appendChild(r);
+  t.onclick=()=>{[...tabs.children].forEach((x,k)=>{x.setAttribute("aria-selected",k===i);roles.children[k].hidden=k!==i})};
+  tabs.appendChild(t);
+});
+// skills
+const list=$("skill-list"),chips=$("chips");
+skills.forEach(s=>{const l=document.createElement("li");l.textContent=s[0];l.dataset.g=s[1];list.appendChild(l)});
+[["All","All"],["Code","Languages and frameworks"],["Data","Data and storage"],["AI","AI integrations"],["Ops","Infrastructure and process"]].forEach(([g,label],i)=>{
+  const c=document.createElement("button");c.className="chip";c.type="button";c.textContent=label;c.setAttribute("aria-pressed",i===0);
+  c.onclick=()=>{[...chips.children].forEach(x=>x.setAttribute("aria-pressed",x===c));
+    [...list.children].forEach(l=>l.classList.toggle("off",g!=="All"&&l.dataset.g!==g))};
+  chips.appendChild(c);
+});
+// theme
+const root=document.documentElement,tb=$("theme");
+const dark=()=>root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+const label=()=>tb.textContent=dark()?"Light mode":"Dark mode";
+tb.onclick=()=>{root.dataset.theme=dark()?"light":"dark";label()};label();
+</script>
+</body>
+</html>
